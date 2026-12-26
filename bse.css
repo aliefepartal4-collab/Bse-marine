@@ -95,9 +95,7 @@ button { cursor: pointer; }
 
 /* Yedek parça */
 .arac { display: flex; flex-wrap: wrap; gap: 8px; }
-#ara, #sirala { min-height: 48px; padding: 0 16px; border: 2px solid var(--cizgi); border-radius: 10px; background: var(--kagit); color: var(--yazi); font: inherit; }
-#ara { flex: 1 1 220px; min-width: 0; }
-#sirala { flex: 0 1 auto; }
+#ara { flex: 1 1 220px; min-width: 0; min-height: 48px; padding: 0 16px; border: 2px solid var(--cizgi); border-radius: 10px; background: var(--kagit); color: var(--yazi); font: inherit; }
 .etiket { align-self: flex-start; margin-bottom: 6px; padding: 2px 10px; border-radius: 999px; background: var(--yesil); color: #fff; font-size: .7rem; font-weight: 600; }
 .etiket.bitti { background: #6b7280; }
 .kategoriler { display: flex; gap: 8px; margin-top: 12px; padding-bottom: 6px; overflow-x: auto; }
@@ -108,11 +106,9 @@ button { cursor: pointer; }
 .urunler { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
 .urun { display: flex; flex-direction: column; padding: 10px; border: 1px solid var(--cizgi); border-radius: 14px; background: var(--kagit); }
 .urun img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 10px; background: #fff; }
-.urun h3 { margin: 10px 0 2px; font-size: .9rem; font-weight: 600; }
-.urun small { color: var(--soluk); }
-.fiyat { margin: auto 0 8px; padding-top: 6px; color: var(--deniz); font-size: 1.1rem; font-weight: 700; }
-.fiyat.sor { font-size: .85rem; }
-.urun .dugme { min-height: 44px; padding: 0 6px; font-size: .8rem; }
+.urun h3 { margin: 10px 0; font-size: .9rem; font-weight: 600; }
+.urun small { margin-bottom: 8px; color: var(--soluk); }
+.urun .dugme { margin-top: auto; min-height: 44px; padding: 0 6px; font-size: .8rem; }
 .foto { display: block; width: 100%; padding: 0; border: 0; border-radius: 10px; background: none; cursor: zoom-in; }
 
 /* Onarım adımları */

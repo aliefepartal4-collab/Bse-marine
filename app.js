@@ -33,17 +33,17 @@ function filtrele() {
 $("#kategoriler").innerHTML = window.KATEGORILER.map((k) =>
   `<button type="button" data-kategori="${k.id}" aria-pressed="${k.id === kategori}">${k.ad}</button>`).join("");
 
-/* Düğme yazısı ve gidecek mesaj: tükendi / fiyatı yok / normal sipariş */
+/* Düğme yazısı ve gidecek mesaj: tükendi / sorulacak parça / normal sipariş */
 function siparis(u) {
   const ad = u.mesaj || u.ad;
   if (u.tukendi) return { yazi: "Gelince haber ver", mesaj: `${ad} stoğa gelince haber verir misiniz?` };
-  if (u.fiyat === null) return { yazi: "WhatsApp'tan sor", mesaj: `${ad} fiyatı` };
+  if (u.sor) return { yazi: "WhatsApp'tan sor", mesaj: `${ad} fiyatı` };
   return { yazi: "WhatsApp Sipariş", mesaj: `${ad} siparişi` };
 }
 
 function etiket(u) {
   if (u.tukendi) return `<span class="etiket bitti">Tükendi</span>`;
-  return u.fiyat === null ? "" : `<span class="etiket">Stokta</span>`;
+  return u.sor ? "" : `<span class="etiket">Stokta</span>`;
 }
 
 $("#urunler").innerHTML = window.URUNLER.map((u) => `
@@ -54,21 +54,8 @@ $("#urunler").innerHTML = window.URUNLER.map((u) => `
     </button>
     <h3>${u.ad}</h3>
     ${u.not ? `<small>${u.not}</small>` : ""}
-    <p class="fiyat${u.fiyat === null ? " sor" : ""}">${u.fiyat === null ? "Fiyat için sorun" : `${u.fiyat} TL`}</p>
     <a class="dugme yesil" data-wa="${siparis(u).mesaj}" aria-label="${u.ad}: ${siparis(u).yazi}" href="#">${siparis(u).yazi}</a>
   </li>`).join("");
-
-/* Sıralama: kartların yerini değiştirir; fiyatı olmayanlar sona gider */
-$("#sirala").addEventListener("change", (e) => {
-  const yon = e.target.value;
-  const sira = [...window.URUNLER];
-  if (yon !== "site") {
-    const deger = (u) => (u.fiyat === null ? Infinity : yon === "artan" ? u.fiyat : -u.fiyat);
-    sira.sort((a, b) => deger(a) - deger(b));
-  }
-  const liste = $("#urunler");
-  sira.forEach((u) => liste.append(liste.querySelector(`[data-id="${u.id}"]`)));
-});
 
 $("#kategoriler").addEventListener("click", (e) => {
   const dugme = e.target.closest("[data-kategori]");
